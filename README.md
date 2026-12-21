@@ -68,3 +68,14 @@ In addition to the active Render deployment, this project has been deployed in a
   docker build -t opt-edge .
   docker run -d --name opt-edge --restart unless-stopped -p 8000:8000 opt-edge
 Security: Azure NSG locks down SSH (port 22) to the admin IP and allows TCP traffic on port 8000.
+
+### Production Deployment (Azure VM + HTTPS + CI/CD)
+In addition to the active Render deployment, OPT Edge is deployed on an Azure Linux VM (`opt-edge-vm`) behind Nginx with Let's Encrypt HTTPS and automated GitHub Actions redeployment.
+
+- **HTTPS URL:** `https://opt-edge-app-2026.eastus.cloudapp.azure.com`
+- **API Docs:** `https://opt-edge-app-2026.eastus.cloudapp.azure.com/docs`
+- **Health Check:** `https://opt-edge-app-2026.eastus.cloudapp.azure.com/health`
+- **VM & Container:** Ubuntu Linux VM running Docker (`opt-edge` container on internal port `8000`)
+- **Reverse Proxy & SSL:** Nginx routes ports `80`/`443` to `127.0.0.1:8000` with Let's Encrypt TLS certificates managed by Certbot
+- **CI/CD:** GitHub Actions workflow (`.github/workflows/deploy.yml`) automatically pulls `main`, rebuilds the Docker image, and restarts the container on every push
+- **Security:** Azure NSG (`opt-edge-vm-nsg`) manages inbound access on ports `22`, `80`, and `443`
