@@ -56,3 +56,15 @@ docker run -p 8000:8000 opt-edge
 | `GET` | `/monitoring` | Multi-site comparison, drift, and prediction log |
 | `GET` | `/reports/summary` | Model benchmarks, calibration, and batch recall metrics |
 | `GET` | `/gallery` | Fundus audit scan and diagnostic chart catalog |
+
+### Azure VM (Docker)
+In addition to the active Render deployment, this project has been deployed in a Docker container on an Azure Linux VM (`opt-edge-vm`).
+
+- **Live URL:** `http://74.235.98.231:8000`
+- **API Docs:** `http://74.235.98.231:8000/docs`
+- **Health Check:** `http://74.235.98.231:8000/health`
+- **Container Commands:**
+  ```bash
+  docker build -t opt-edge .
+  docker run -d --name opt-edge --restart unless-stopped -p 8000:8000 opt-edge
+Security: Azure NSG locks down SSH (port 22) to the admin IP and allows TCP traffic on port 8000.
